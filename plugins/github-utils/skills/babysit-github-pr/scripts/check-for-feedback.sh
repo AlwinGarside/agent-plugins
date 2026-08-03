@@ -324,7 +324,6 @@ build_unresolved_feedback() {
           startDiffSide: $thread.startDiffSide,
           subjectType: $thread.subjectType,
           viewerCanResolve: $thread.viewerCanResolve,
-          url: ($comments[0].url // null),
           comments: [
             $comments[]
             | {
@@ -333,7 +332,6 @@ build_unresolved_feedback() {
                 bodyText,
                 createdAt,
                 updatedAt,
-                url,
                 path,
                 line,
                 originalLine,
