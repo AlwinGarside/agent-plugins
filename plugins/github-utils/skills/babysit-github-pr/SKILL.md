@@ -46,14 +46,12 @@ These paths are relative from the skill directory root, as per the Agent Skills 
 
 4. Address feedback
    
+   Supervise the evaluation and implementation of all feedback threads, each in a separate subagent.
+   
    For each feedback thread:
    
-   a. Start a fresh worker subagent with no inherited conversation turns or previous-thread context.
-   b. Give the fresh subagent only:
-      - `AGENTS.md` instructions;
-      - the feedback thread;
-      - the issue lifecycle instructions below.
-   c. The worker subagent must:
+   a. Spawn a fork of the current context in a subtask agent.
+   b. The subagent must:
       - Objectively evaluate each feedback thread. Consider whether it's valid, worthwhile, actionable, and in-scope.
         - Be skeptical of feedback that is fully contrary to the intent of commits.
         - Ignore feedback about style or formatting, especially if the file in question is not dictated to follow any style spec.
@@ -61,7 +59,7 @@ These paths are relative from the skill directory root, as per the Agent Skills 
         - implement a fix;
         - commit the changes as a separate commit, but do not push yet;
         - write a custom reply – in the matching language – to the thread using `scripts/resolve-comment.sh "‹thread id›" "‹custom reply›"`.
-   d. When all subagents are done, restart from ‘2. Push and wait for required PR checks’.
+   c. When all subagents are done, restart from ‘2. Push and wait for required PR checks’.
 
 5. Evaluate
    
