@@ -9,13 +9,24 @@
   },
   "metadata": {
     "description": "Alwin Garside",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "github-utils",
       "source": "./plugins/github-utils",
       "description": "Utilities for working with GitHub",
+      "author": {
+        "name": "Alwin Garside",
+        "email": "alwin@garsi.de",
+        "url": "https://alwin.garsi.de"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "visual-plans",
+      "source": "./plugins/visual-plans",
+      "description": "Better plans",
       "author": {
         "name": "Alwin Garside",
         "email": "alwin@garsi.de",

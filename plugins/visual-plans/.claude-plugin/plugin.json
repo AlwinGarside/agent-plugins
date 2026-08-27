@@ -1,0 +1,19 @@
+{
+  "name": "visual-plans",
+  "description": "Presents plans to the user as intuitive visual webpages.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alwin Garside",
+    "email": "alwin@garsi.de",
+    "url": "https://github.com/AlwinGarside"
+  },
+  "homepage": "https://github.com/AlwinGarside/agent-plugins/blob/main/plugins/visual-plans/",
+  "repository": "https://github.com/AlwinGarside/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "plan",
+    "plan mode",
+    "html"
+  ]
+}

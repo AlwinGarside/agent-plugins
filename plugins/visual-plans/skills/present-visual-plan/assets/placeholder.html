@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Plan — generation in progress</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "neutral",
+        securityLevel: "loose",
+      });
+    </script>
+    <style>
+      /* small custom layer for things Tailwind doesn't cover cleanly:
+         dashed seam lines, hand-drawn-feeling arrow heads, etc. */
+      .seam { stroke-dasharray: 4 4; }
+      .leak { stroke: #dc2626; }
+      .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
+      .mermaid { display: flex; justify-content: center; }
+      .mermaid svg { max-width: 100%; height: auto; }
+
+      @media (prefers-color-scheme: dark) {
+        .leak { stroke: #f87171; }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-neutral-100 text-neutral-950 font-sans dark:bg-neutral-900 dark:text-neutral-50">
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-12">
+      <header class="space-y-4 border-b border-neutral-300 dark:border-neutral-700 pb-8">
+        <!-- Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. -->
+        <p class="text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">visual plan</p>
+        <h1 class="font-serif text-4xl">Your Visual Plan is being generated...</h1>
+        <p class="text-neutral-600 dark:text-neutral-300 max-w-3xl">
+          Your visual plan is being generated. This is just a placeholder.
+        </p>
+        <div class="rounded-lg border border-neutral-300 bg-white/70 p-4 dark:border-neutral-700 dark:bg-neutral-800/60">
+          <p class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">Legend</p>
+          <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            <span class="flex items-center gap-2"><span class="inline-block h-4 w-8 border-2 border-neutral-500 rounded-sm"></span> module</span>
+            <span class="flex items-center gap-2"><svg width="32" height="4" class="overflow-visible"><line x1="0" y1="2" x2="32" y2="2" stroke="currentColor" stroke-width="2" class="seam"/></svg> seam</span>
+            <span class="flex items-center gap-2"><svg width="32" height="8" class="overflow-visible"><line x1="0" y1="4" x2="26" y2="4" stroke="#dc2626" stroke-width="2"/><path d="M26 1 L32 4 L26 7 Z" fill="#dc2626"/></svg> leakage</span>
+            <span class="flex items-center gap-2"><span class="deep inline-block h-4 w-8 rounded-sm border-2 border-neutral-900"></span> deep module</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="summary" class="space-y-6">
+        <h2 class="font-serif text-2xl">Summary</h2>
+
+        <article class="rounded-lg border border-neutral-300 bg-white dark:border-neutral-700 dark:bg-neutral-800 p-6">
+          <p class="text">Description of what is changing and why.</p>
+        </article>
+      </section>
+
+      <section id="implementation" class="space-y-6">
+        <h2 class="font-serif text-2xl">Implementation</h2>
+
+        <article class="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-6 space-y-5">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-serif text-xl">...</h3>
+            <span class="text-xs uppercase tracking-wider rounded px-2 py-1 bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200">Impact</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="rounded border border-neutral-200 dark:border-neutral-700 p-4">
+              <p class="text-xs uppercase tracking-wider text-neutral-500 pb-3">Before</p>
+              <div class="space-y-2">
+              </div>
+            </div>
+            <div class="rounded border border-neutral-200 dark:border-neutral-700 p-4">
+              <p class="text-xs uppercase tracking-wider text-neutral-500 pb-3">After</p>
+              <div class="space-y-2">
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><span class="font-semibold">Problem:</span> ...</p>
+          <p class="text-sm"><span class="font-semibold">Solution:</span> ...</p>
+          <ul class="text-sm list-disc pl-5 space-y-1">
+            <li>...</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="verification">
+        <h2 class="font-serif text-2xl">Verification</h2>
+        <!-- ... -->
+      </section>
+
+      <section id="assumptions">
+        <h2 class="font-serif text-2xl">Assumptions / Open Questions</h2>
+        <!-- ... -->
+      </section>
+    </main>
+  </body>
+</html>

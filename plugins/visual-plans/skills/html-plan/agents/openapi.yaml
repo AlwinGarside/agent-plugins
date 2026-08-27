@@ -1,0 +1,4 @@
+interface:
+  display_name: "Present HTML plan"
+  short_description: "Present the plan as a visual HTML document. Expects the announced ‹PATH› and the original Markdown ‹PLAN› as arguments."
+  default_prompt: "$html-plan ‹PATH› ‹PLAN›"

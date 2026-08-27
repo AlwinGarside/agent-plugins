@@ -1,0 +1,3 @@
+interface:
+  display_name: "Present Visual Plan"
+  short_description: "Present a visual plan to the user."
