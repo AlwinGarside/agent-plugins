@@ -61,16 +61,13 @@ main() {
 function usage() {
   cat >&2 <<-EOF
   Usage: $0 [options] THREAD_ID REPLY_BODY
-  
-  Post REPLY_BODY to one review thread.
-  
-  If URL is provided, the HTML plan will be presented to the user from the URL.
-  If PATH and HTML are provided, the provided HTML plan will be presented to the user from PATH.
-  
+
+  Post ‹REPLY_BODY› to the review thread identified by ‹THREAD_ID›.
+
   Options:
     -h, --help    Show this help message and exit.
     --resolve     Resolve the thread after posting the comment.
-  
+
   Arguments:
     THREAD_ID     Thread ID of the GitHub PR review thread to reply to.
     REPLY_BODY    The body of the reply comment to post to the thread.

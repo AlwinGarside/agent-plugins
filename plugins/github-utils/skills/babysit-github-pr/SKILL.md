@@ -11,9 +11,20 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/check-for-feedback.sh *) Bash(${
 These paths are relative from the skill directory root, as per the Agent Skills Specification.
 
 - `scripts/check-for-feedback.sh` — Wait for Copilot to finish reviewing the PR.
-- `scripts/pr-comment.sh` — Reply to, and optionally resolve, a single comment thread.
+- `scripts/pr-comment.sh` — Reply to, and optionally resolve, a single PR review thread.
   
       Usage: scripts/pr-comment.sh [options] THREAD_ID REPLY_BODY
+  
+      Post ‹REPLY_BODY› to the review thread identified by ‹THREAD_ID›.
+      
+      Options:
+        -h, --help    Show this help message and exit.
+        --resolve     Resolve the thread after posting the comment.
+      
+      Arguments:
+        THREAD_ID    Thread ID of the GitHub PR review thread to reply to.
+        REPLY_BODY   The body of the reply comment to post to the thread.
+  Usage: scripts/pr-comment.sh [options] THREAD_ID REPLY_BODY
       
       Post REPLY_BODY to one review thread.
       
@@ -30,13 +41,32 @@ These paths are relative from the skill directory root, as per the Agent Skills 
   
 - `scripts/wait-for-pr-checks.sh` — Wait for required PR checks to pass.
 
+## Comment instructions
+
+When replying to PR review threads or comments,
+
+- use `scripts/pr-comment.sh`;
+- use GitHub Flavored Markdown;
+- match the language of the comment you're replying to;
+- use casual language without jargon:
+  - use plain, natural language that is immediately understandable — never sacrifice clarity for brevity;
+  - use concrete wording instead of compressed or needlessly abstract language;
+  - avoid mannered prose;
+- provide context for the commenter:
+  - assume reviewers are willing to learn — it is possible that the reviewer knows little about the subject or certain development methodologies, so you may need to explain the those fully;
+  - avoid using jargon whenever possible — when jargon is used, a brief explanation should be given within the comment;
+  - aim for a balance between comprehensibility and detail so that reviewers can gain information from your comment;
+- always reply to PR issue comments in a new issue comment;
+- use quote replies when replying to PR issue comments, multiple PR review comments in a PR review thread at once, or long PR review comments that cover multiple topics;
+- resolve threads if you have given the commenter what they requested; otherwise, ask them to resolve the thread if they are satisfied.
+
 ## Workflow
 
 1. Check the git status
    
    - If this is not a GitHub repo, stop and inform the user.
    - If the branch is `main`, stop and suggest creating a task branch.
-   - If there are uncommitted changes, stop and suggest committing the changes first.
+   - If there are uncommitted changes, excluding untracked files, stop and suggest committing the changes first.
    - Identify a JIRA issue from the branch name or task context when possible.
 
 2. Push and wait for required PR checks
@@ -56,15 +86,15 @@ These paths are relative from the skill directory root, as per the Agent Skills 
    
    - If the PR is still a draft PR, make it a ready PR.
    - Run `scripts/check-for-feedback.sh`,
-     - Exit `0`: There is no unresolved feedback; skip to ‘5. Evaluate’.
-     - Exit `1`: `stdout` is a JSON array of unresolved Copilot review thread; continue to ‘4. Address feedback’.
+     - Exit `0`: There are no unresolved PR review threads; skip to ‘5. Evaluate’.
+     - Exit `1`: `stdout` is a JSON array of unresolved PR review threads and comments; continue to ‘4. Address feedback’.
      - Exit `3`: Stop and report timeout or GitHub/API/auth failure.
 
 4. Address feedback
    
    Supervise the evaluation and implementation of all feedback threads, each in a separate subagent.
    
-   For each thread, spawn a fork of the current context in a subtask agent and give it these instructions:
+   For each thread, spawn a fork of the current context in a subtask agent. Make sure the subagent preserves the full context, and doesn't retrigger any session-start skills. Give the subagent these instructions:
    
      - Objectively evaluate the feedback thread. Consider whether it's valid, worthwhile, actionable, and in-scope.
        - Be skeptical of feedback that is fully contrary to the intent of commits.
@@ -73,16 +103,19 @@ These paths are relative from the skill directory root, as per the Agent Skills 
      - If the feedback passes evaluation,
        - implement a fix;
        - commit the changes as a separate commit, but do not push yet;
-       - write a custom reply – in the matching language – to the thread using `scripts/pr-comment.sh --resolve '‹thread id›' '‹reply body›'`.
-     - If the feedback is invalid, unclear or ambiguous, or the feedback seems valid, but you are unsure how to implement it, write a reply to the thread – in the matching language – using `scripts/pr-comment.sh '‹thread id›' '‹reply body›'`.
+       - write a custom reply to the thread.
+     - If the feedback is invalid, unclear or ambiguous, or the feedback seems valid, but you are unsure how to implement it, write a reply to the thread.
    
-   When all subagents are done, restart from ‘2. Push and wait for required PR checks’.
+   Once all subagents are done,
+   
+    1. check if there are any unanswered PR issue comments and attend to those;
+    2. restart from ‘2. Push and wait for required PR checks’.
 
 5. Evaluate
    
    Check the PR state;
    
-   - if the PR is “Ready to Merge”, you're done; continue to ‘6. Done’,
+   - if the PR is ‘Ready to Merge’, you're done; continue to ‘6. Done’,
    - otherwise, wait a reasonable amount and restart from ‘3. Check for feedback’.
    
    > [!NOTE]
