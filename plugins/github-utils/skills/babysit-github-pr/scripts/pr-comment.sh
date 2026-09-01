@@ -9,7 +9,25 @@ set -euo pipefail
 #   Reply body.
 #######################################
 main() {
-  if [[ "$#" -ne 2 ]]; then
+  # Get options from the command line arguments
+  local resolve_thread=false
+  while [[ "$#" -gt 0 ]]; do
+    case "$1" in
+      -h|--help)
+        usage
+        exit 0
+        ;;
+      --resolve)
+        resolve_thread=true
+        shift
+        ;;
+      *)
+        break
+        ;;
+    esac
+  done
+
+  if [[ "$#" -lt 2 ]]; then
     usage
     exit 2
   fi
@@ -40,11 +58,22 @@ main() {
 # Outputs:
 #   Writes usage information to stderr.
 #######################################
-usage() {
-  cat >&2 <<'EOF'
-Usage: resolve-comment.sh <thread-id> <message>
-
-Post <message> to one review thread, then resolve that thread.
+function usage() {
+  cat >&2 <<-EOF
+  Usage: $0 [options] THREAD_ID REPLY_BODY
+  
+  Post REPLY_BODY to one review thread.
+  
+  If URL is provided, the HTML plan will be presented to the user from the URL.
+  If PATH and HTML are provided, the provided HTML plan will be presented to the user from PATH.
+  
+  Options:
+    -h, --help    Show this help message and exit.
+    --resolve     Resolve the thread after posting the comment.
+  
+  Arguments:
+    THREAD_ID     Thread ID of the GitHub PR review thread to reply to.
+    REPLY_BODY    The body of the reply comment to post to the thread.
 EOF
 }
 

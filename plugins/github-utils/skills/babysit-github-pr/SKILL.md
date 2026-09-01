@@ -1,7 +1,7 @@
 ---
 name: babysit-github-pr
 description: Monitor a GitHub PR for feedback until it has enough approvals and all outstanding feedback is resolved.
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/check-for-feedback.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/resolve-pr-comment.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/wait-for-pr-checks.sh *)
+allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/check-for-feedback.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/pr-comment.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/wait-for-pr-checks.sh *)
 ---
 
 # Babysit a GitHub PR
@@ -11,7 +11,23 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/check-for-feedback.sh *) Bash(${
 These paths are relative from the skill directory root, as per the Agent Skills Specification.
 
 - `scripts/check-for-feedback.sh` — Wait for Copilot to finish reviewing the PR.
-- `scripts/resolve-pr-comment.sh` — Reply to and resolve a single comment thread.
+- `scripts/pr-comment.sh` — Reply to, and optionally resolve, a single comment thread.
+  
+      Usage: scripts/pr-comment.sh [options] THREAD_ID REPLY_BODY
+      
+      Post REPLY_BODY to one review thread.
+      
+      If URL is provided, the HTML plan will be presented to the user from the URL.
+      If PATH and HTML are provided, the provided HTML plan will be presented to the user from PATH.
+      
+      Options:
+        -h, --help    Show this help message and exit.
+        --resolve     Resolve the thread after posting the comment.
+      
+      Arguments:
+        THREAD_ID    Thread ID of the GitHub PR review thread to reply to.
+        REPLY_BODY   The body of the reply comment to post to the thread.
+  
 - `scripts/wait-for-pr-checks.sh` — Wait for required PR checks to pass.
 
 ## Workflow
@@ -48,18 +64,19 @@ These paths are relative from the skill directory root, as per the Agent Skills 
    
    Supervise the evaluation and implementation of all feedback threads, each in a separate subagent.
    
-   For each feedback thread:
+   For each thread, spawn a fork of the current context in a subtask agent and give it these instructions:
    
-   a. Spawn a fork of the current context in a subtask agent.
-   b. The subagent must:
-      - Objectively evaluate each feedback thread. Consider whether it's valid, worthwhile, actionable, and in-scope.
-        - Be skeptical of feedback that is fully contrary to the intent of commits.
-        - Ignore feedback about style or formatting, especially if the file in question is not dictated to follow any style spec.
-      - If the feedback passes evaluation,
-        - implement a fix;
-        - commit the changes as a separate commit, but do not push yet;
-        - write a custom reply – in the matching language – to the thread using `scripts/resolve-comment.sh "‹thread id›" "‹custom reply›"`.
-   c. When all subagents are done, restart from ‘2. Push and wait for required PR checks’.
+     - Objectively evaluate the feedback thread. Consider whether it's valid, worthwhile, actionable, and in-scope.
+       - Be skeptical of feedback that is fully contrary to the intent of commits.
+       - Ignore feedback from agents such as `@copilot`, `@codex` or `@claude` about style or formatting, especially if the file in question is not dictated to follow any style spec.
+       - Check whether you or the user haven't already replied to the feedback and are awaiting a response.
+     - If the feedback passes evaluation,
+       - implement a fix;
+       - commit the changes as a separate commit, but do not push yet;
+       - write a custom reply – in the matching language – to the thread using `scripts/pr-comment.sh --resolve '‹thread id›' '‹reply body›'`.
+     - If the feedback is invalid, unclear or ambiguous, or the feedback seems valid, but you are unsure how to implement it, write a reply to the thread – in the matching language – using `scripts/pr-comment.sh '‹thread id›' '‹reply body›'`.
+   
+   When all subagents are done, restart from ‘2. Push and wait for required PR checks’.
 
 5. Evaluate
    
