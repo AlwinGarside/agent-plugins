@@ -30,12 +30,12 @@ Keep the Codex and Claude plugin versions synchronized.
 
 ### Issue tracker
 
-Issues are tracked with GitHub Issues. See `docs/agents/issue-tracker.md`.
+issues live in the repo's GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-The repository uses the five default triage labels. See `docs/agents/triage-labels.md`.
+Use the default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-The repository uses a single-context domain layout. See `docs/agents/domain.md`.
+Multi-context: a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files. See `docs/agents/domain.md`.
