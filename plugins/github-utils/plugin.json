@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github-utils",
+  "version": "1.1.4",
+  "description": "Utilities for working with GitHub",
+  "author": {
+    "name": "Alwin Garside",
+    "email": "alwin@garsi.de",
+    "url": "https://alwin.garsi.de"
+  },
+  "homepage": "https://github.com/AlwinGarside/agent-plugins/tree/main/plugins/github-utils",
+  "repository": "https://github.com/AlwinGarside/agent-plugins",
+  "license": "MIT",
+  "keywords": ["github"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GitHub Utils",
+        "shortDescription": "GitHub Utilities",
+        "longDescription": "Utilities for working with GitHub",
+        "developerName": "Alwin Garside",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/AlwinGarside/agent-plugins/tree/main/plugins/github-utils/",
+        "defaultPrompt": []
+      }
+    }
+  }
+}

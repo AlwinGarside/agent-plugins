@@ -1,16 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-
   "name": "github-utils",
-  "description": "Utilities for working with GitHub",
   "version": "1.1.4",
+  "description": "Utilities for working with GitHub",
   "author": {
     "name": "Alwin Garside",
     "email": "alwin@garsi.de",
     "url": "https://alwin.garsi.de"
   },
-  "displayName": "GitHub Utils",
-  "homepage": "https://github.com/AlwinGarside/agent-plugins/blob/main/plugins/github-utils/",
+  "homepage": "https://github.com/AlwinGarside/agent-plugins/tree/main/plugins/github-utils",
   "repository": "https://github.com/AlwinGarside/agent-plugins",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": ["github"],
+  "displayName": "GitHub Utils"
 }
