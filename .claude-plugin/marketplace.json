@@ -1,15 +1,9 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-
   "name": "AlwinGarside",
   "owner": {
     "name": "Alwin Garside",
     "email": "alwin@garsi.de",
     "url": "https://alwin.garsi.de"
-  },
-  "metadata": {
-    "description": "Alwin Garside",
-    "version": "1.0.0"
   },
   "plugins": [
     {
@@ -23,5 +17,7 @@
       },
       "category": "productivity"
     }
-  ]
+  ],
+  "description": "Alwin Garside",
+  "version": "1.0.0"
 }
