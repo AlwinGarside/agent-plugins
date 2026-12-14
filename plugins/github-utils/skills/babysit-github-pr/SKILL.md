@@ -45,7 +45,7 @@ These paths are relative from the skill directory root, as per the Agent Skills 
       
       Wait until all required pull request checks are finished and report the results.
       
-      Uses `gh` to retrieve the list of PR checks for the current branch, and then keeps polling until they're done.
+      Uses `gh` to retrieve the list of PR checks for the current branch, and then keeps polling until they’re done.
       In the case of a failure, the results are printed to stdout.
       
       Options:
@@ -63,13 +63,13 @@ When replying to PR review threads or comments,
 
 - use `scripts/pr-comment.sh`;
 - use GitHub Flavored Markdown;
-- match the language of the comment you're replying to;
+- match the language of the comment you’re replying to;
 - use casual language without jargon:
   - use plain, natural language that is immediately understandable — never sacrifice clarity for brevity;
   - use concrete wording instead of compressed or needlessly abstract language;
   - avoid mannered prose;
 - provide context for the commenter:
-  - assume reviewers are willing to learn — it is possible that the reviewer knows little about the subject or certain development methodologies, so you may need to explain the those fully;
+  - assume reviewers are willing to learn — it is possible that the reviewer knows little about the subject or certain development methodologies, so you may need to explain those fully;
   - avoid using jargon whenever possible — when jargon is used, a brief explanation should be given within the comment;
   - aim for a balance between comprehensibility and detail so that reviewers can gain information from your comment;
 - always reply to PR issue comments in a new issue comment;
@@ -89,9 +89,9 @@ When replying to PR review threads or comments,
    
    - Push the current branch.
    - If no PR exists, create a draft PR.
-   - Run `scripts/wait-for-pr-checks.sh`. While waiting for it to finish, don't report if there is no status change.
+   - Run `scripts/wait-for-pr-checks.sh`. While waiting for it to finish, don’t provide commentary updates if there is nothing new to report.
      - Exit `0`: continue to ‘3. Check for feedback’.
-     - Exit `1`: stdout is a JSON array of failed/cancelled required checks; fix them, commit the fix(es), then restart from ‘2. Push and wait for required PR checks’.
+     - Exit `1`: stdout is a JSON array of failed/canceled required checks; fix them, commit the fix(es), then restart from ‘2. Push and wait for required PR checks’.
      - Exit `3`: timeout. Stop and report the timeout.
      - Exit `4`: GitHub/API/auth failure.
        - Investigate the failure;
@@ -110,12 +110,12 @@ When replying to PR review threads or comments,
    
    Supervise the evaluation and implementation of all feedback threads, each in a separate subagent.
    
-   For each thread, spawn a fork of the current context in a subtask agent. Make sure the subagent preserves the full context, and doesn't retrigger any session-start skills. Give the subagent these instructions:
+   For each thread, spawn a fork of the current context in a subtask agent. Make sure the subagent preserves the full context, and doesn’t retrigger any session-start skills. Give the subagent these instructions:
    
-     - Objectively evaluate the feedback thread. Consider whether it's valid, worthwhile, actionable, and in-scope.
+     - Objectively evaluate the feedback thread. Consider whether it’s valid, worthwhile, actionable, and in-scope.
        - Be skeptical of feedback that is fully contrary to the intent of commits.
        - Ignore feedback from agents such as `@copilot`, `@codex` or `@claude` about style or formatting, especially if the file in question is not dictated to follow any style spec.
-       - Check whether you or the user haven't already replied to the feedback and are awaiting a response.
+       - Check whether you or the user haven’t already replied to the feedback and are awaiting a response.
      - If the feedback passes evaluation,
        - implement a fix;
        - commit the changes as a separate commit, but do not push yet;
@@ -131,7 +131,7 @@ When replying to PR review threads or comments,
    
    Check the PR state;
    
-   - if the PR is ‘Ready to Merge’, you're done; continue to ‘6. Done’,
+   - if the PR is ‘Ready to Merge’, you’re done; continue to ‘6. Done’,
    - otherwise, wait a reasonable amount and restart from ‘3. Check for feedback’.
    
    > [!NOTE]
