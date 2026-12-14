@@ -7,11 +7,48 @@ readonly EXIT_HAS_FEEDBACK=1
 readonly EXIT_API_FAILURE=3
 
 #######################################
+# Print usage information.
+# Arguments:
+#   None
+# Outputs:
+#   Writes usage information to stderr.
+#######################################
+function usage() {
+  cat >&2 <<-EOF
+  Usage: $0
+  
+  Check for unresolved pull request review threads and comments.
+  
+  Uses \`gh\` to retrieve unresolved PR review threads, and prints them to stdout as JSON if any are found.
+  
+  Options:
+    -h, --help    Show this help message and exit.
+  
+  Exit codes:
+    0  There are no unresolved PR review threads or comments.
+    1  stdout is a JSON array of unresolved PR review threads and comments.
+    3  API/auth failure.
+EOF
+}
+
+#######################################
 # Main function.
 # Arguments:
 #   None
 #######################################
 main() {
+  while [[ "$#" -gt 0 ]]; do
+    case "$1" in
+      -h|--help)
+        usage
+        exit 0
+        ;;
+      *)
+        break
+        ;;
+    esac
+  done
+
   local pr_json
   local owner
   local repo

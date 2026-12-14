@@ -11,11 +11,50 @@ readonly EXIT_TIMEOUT=3
 readonly EXIT_API_FAILURE=4
 
 #######################################
+# Print usage information.
+# Arguments:
+#   None
+# Outputs:
+#   Writes usage information to stderr.
+#######################################
+function usage() {
+  cat >&2 <<-EOF
+  Usage: $0
+  
+  Wait until all required pull request checks are finished and report the results.
+  
+  Uses \`gh\` to retrieve the list of PR checks for the current branch, and then keeps polling until they're done.
+  In the case of a failure, the results are printed to stdout.
+  
+  Options:
+    -h, --help    Show this help message and exit.
+  
+  Exit codes:
+    0  Success — all required pull request checks are passing.
+    1  Failure — stdout is a JSON array of failed/cancelled required checks.
+    3  Timeout.
+    4  API/auth failure.
+EOF
+}
+
+#######################################
 # Main function.
 # Arguments:
 #   None
 #######################################
 main() {
+  while [[ "$#" -gt 0 ]]; do
+    case "$1" in
+      -h|--help)
+        usage
+        exit 0
+        ;;
+      *)
+        break
+        ;;
+    esac
+  done
+  
   local started_at
   local checks_json
   local all_checks_json

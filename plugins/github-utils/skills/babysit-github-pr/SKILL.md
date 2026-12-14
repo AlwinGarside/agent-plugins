@@ -40,6 +40,22 @@ These paths are relative from the skill directory root, as per the Agent Skills 
         REPLY_BODY   The body of the reply comment to post to the thread.
   
 - `scripts/wait-for-pr-checks.sh` — Wait for required PR checks to pass.
+  
+      Usage: scripts/wait-for-pr-checks.sh
+      
+      Wait until all required pull request checks are finished and report the results.
+      
+      Uses `gh` to retrieve the list of PR checks for the current branch, and then keeps polling until they're done.
+      In the case of a failure, the results are printed to stdout.
+      
+      Options:
+        -h, --help    Show this help message and exit.
+      
+      Exit codes:
+        0  Success — all required PR checks are passing.
+        1  Failure — stdout is a JSON array of failed/cancelled required checks.
+        3  Timeout.
+        4  AUTH or API failure.
 
 ## Comment instructions
 
