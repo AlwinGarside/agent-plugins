@@ -1,14 +1,19 @@
 # Repository Guidelines
 
+This repository publishes agent plugins as defined in the Agent Plugins spec.
+
 ## Project Structure & Module Organization
 
-This repository publishes coding-agent plugins. Plugin code lives under `plugins/`; currently, `plugins/github-utils/` contains the Codex and Claude manifests plus one directory per skill. Each skill keeps its instructions in `SKILL.md`, executable helpers in `scripts/`, and agent metadata in `agents/`.
-
-Marketplace catalogs are stored in `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. Shared agent guidance belongs in `docs/agents/`, while investigation notes belong in `docs/research/`. JSON schema support is kept in `.schemas/`.
-
-## Build, Test, and Development Commands
-
-There is no compiled build or package-manager workflow. Validate the files you change directly.
+    /
+    ├─╴.agents/
+    │  └─╴plugins/
+    │     └─╴marketplace.json          ← marketplace manifest
+    ├─╴.claude-plugin/
+    │  └─╴marketplace.json             ← marketplace manifest for Claude
+    ├─╴docs/
+    │  └─╴agents/                      ← agent documentation
+    └─╴plugins/                        ← contains agent plugins  
+       └─╴alg-github/                  ← GitHub utils plugin
 
 ## Coding Style & Naming Conventions
 

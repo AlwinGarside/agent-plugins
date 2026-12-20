@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "github-utils",
-      "source": "./plugins/github-utils",
+      "name": "alg-github",
+      "source": "./plugins/alg-github",
       "description": "Utilities for working with GitHub",
       "author": {
         "name": "Alwin Garside",

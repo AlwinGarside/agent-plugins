@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "github-utils",
+      "name": "alg-github",
       "source": {
         "source": "local",
-        "path": "./plugins/github-utils"
+        "path": "./plugins/alg-github"
       },
       "policy": {
         "installation": "AVAILABLE",

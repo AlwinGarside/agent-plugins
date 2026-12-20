@@ -2,4 +2,4 @@
 
 ## Contexts
 
-- [GitHub Utils](./plugins/github-utils/GLOSSARY.md): Utilities for working with GitHub.
+- [GitHub Utils](./plugins/alg-github/GLOSSARY.md): Utilities for working with GitHub.
