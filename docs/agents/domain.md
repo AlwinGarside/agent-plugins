@@ -11,18 +11,16 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## File structure
 
-Multi-context repo:
-
     /
-    ├── GLOSSARY-MAP.md
-    ├── docs/adr/                          ← system-wide decisions
-    └── plugins/
-        ├── ordering/
-        │   ├── GLOSSARY.md
-        │   └── docs/adr/                  ← context-specific decisions
-        └── billing/
-            ├── GLOSSARY.md
-            └── docs/adr/
+    ├─╴GLOSSARY-MAP.md
+    ├─╴docs/adr/                       ← system-wide decisions
+    └─╴plugins/
+       ├─╴ordering/
+       │  ├─╴GLOSSARY.md
+       │  └─╴docs/adr/                 ← context-specific decisions
+       └─╴billing/
+          ├─╴GLOSSARY.md
+          └─╴docs/adr/
 
 ## Use the glossary's vocabulary
 

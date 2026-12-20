@@ -17,17 +17,12 @@ This repository publishes agent plugins as defined in the Agent Plugins spec.
 
 ## Coding Style & Naming Conventions
 
-Follow the Google Shell Style Guidelines.
-
-## Testing Guidelines
-
-No automated test framework or coverage threshold is configured. Every shell change should pass `bash -n` and ShellCheck. Exercise altered exit paths and GitHub API responses manually, including failure and timeout cases. Validate manifests after every metadata or version change.
+For shell code, follow the Google Shell Style Guidelines.
 
 ## Commit & Pull Request Guidelines
 
-Use Conventional Commit prefixes.
-
-## Release & Security Notes
+For commit messages, follow the [commit instructions](docs/agents/commit-instructions.md).  
+For pull requests, follow the [PR instructions](docs/agents/pr-instructions.md).
 
 Keep the Codex and Claude plugin versions synchronized.
 
@@ -35,7 +30,7 @@ Keep the Codex and Claude plugin versions synchronized.
 
 ### Issue tracker
 
-issues live in the repo's GitHub Issues. See `docs/agents/issue-tracker.md`.
+Issues live in the repo's GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
