@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "alg-agent-skills",
+  "version": "0.1.0",
+  "displayName": "Skill Creation",
+  "description": "Create skills that are well-scoped and calibrated to the task.",
+  "author": {
+    "name": "Alwin Garside",
+    "email": "alwin@garsi.de",
+    "url": "https://alwin.garsi.de"
+  },
+  "homepage": "https://github.com/AlwinGarside/agent-plugins/tree/main/plugins/alg-agent-skills",
+  "repository": "https://github.com/AlwinGarside/agent-plugins",
+  "license": "MIT",
+  "keywords": ["github"]
+}

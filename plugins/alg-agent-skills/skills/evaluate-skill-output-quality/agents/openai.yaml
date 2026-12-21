@@ -1,0 +1,3 @@
+interface:
+  display_name: Evaluate skill output quality
+  short_description: Test whether a skill produces good outputs using eval-driven iteration.

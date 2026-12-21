@@ -7,17 +7,19 @@
   },
   "plugins": [
     {
+      "name": "alg-agent-skills",
+      "source": "./plugins/alg-agent-skills",
+      "description": "Utilities for working with GitHub",
+      "category": "Productivity"
+    },
+    {
       "name": "alg-github",
       "source": "./plugins/alg-github",
       "description": "Utilities for working with GitHub",
-      "author": {
-        "name": "Alwin Garside",
-        "email": "alwin@garsi.de",
-        "url": "https://alwin.garsi.de"
-      },
-      "category": "productivity"
+      "category": "Productivity"
     }
   ],
-  "description": "Alwin Garside",
-  "version": "1.0.0"
+  "metadata": {
+    "description": "Alwin Garside"
+  }
 }

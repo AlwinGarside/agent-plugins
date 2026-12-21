@@ -1,20 +1,20 @@
 {
   "name": "AlwinGarside",
-  "interface": {
-    "displayName": "Alwin Garside"
-  },
   "plugins": [
     {
+      "name": "alg-agent-skills",
+      "source": { "source": "local", "path": "./plugins/alg-agent-skills" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
       "name": "alg-github",
-      "source": {
-        "source": "local",
-        "path": "./plugins/alg-github"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
+      "source": { "source": "local", "path": "./plugins/alg-github" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }
-  ]
+  ],
+  "interface": {
+    "displayName": "Alwin Garside"
+  }
 }
