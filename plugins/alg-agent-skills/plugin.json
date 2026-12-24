@@ -15,7 +15,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Skill Creation",
+        "displayName": "Agent Skills",
         "shortDescription": "Create great skills",
         "longDescription": "Create skills that are well-scoped and calibrated to the task.",
         "developerName": "Alwin Garside",

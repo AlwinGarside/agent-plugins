@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alg-github",
   "version": "1.1.6",
-  "description": "Utilities for working with GitHub",
+  "description": "Skills for working with GitHub.",
   "author": {
     "name": "Alwin Garside",
     "email": "alwin@garsi.de",
@@ -16,8 +16,8 @@
     "com.openai": {
       "interface": {
         "displayName": "GitHub Utils",
-        "shortDescription": "GitHub Utilities",
-        "longDescription": "Utilities for working with GitHub",
+        "shortDescription": "Skills for working with GitHub",
+        "longDescription": "Skills for working with GitHub.",
         "developerName": "Alwin Garside",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],

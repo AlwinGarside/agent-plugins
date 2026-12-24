@@ -9,13 +9,13 @@
     {
       "name": "alg-agent-skills",
       "source": "./plugins/alg-agent-skills",
-      "description": "Utilities for working with GitHub",
+      "description": "Create skills that are well-scoped and calibrated to the task.",
       "category": "Productivity"
     },
     {
       "name": "alg-github",
       "source": "./plugins/alg-github",
-      "description": "Utilities for working with GitHub",
+      "description": "Skills for working with GitHub",
       "category": "Productivity"
     },
     {
