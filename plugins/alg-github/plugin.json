@@ -15,7 +15,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "GitHub Utils",
+        "displayName": "GitHub",
         "shortDescription": "Skills for working with GitHub",
         "longDescription": "Skills for working with GitHub.",
         "developerName": "Alwin Garside",
