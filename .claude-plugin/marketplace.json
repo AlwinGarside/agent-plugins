@@ -17,6 +17,12 @@
       "source": "./plugins/alg-github",
       "description": "Utilities for working with GitHub",
       "category": "Productivity"
+    },
+    {
+      "name": "alg-software-design",
+      "source": "./plugins/alg-software-design",
+      "description": "Philosophy of Software Design",
+      "category": "Engineering"
     }
   ],
   "metadata": {

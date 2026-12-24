@@ -1,0 +1,3 @@
+interface:
+  display_name: "Red Flag: Vague Name"
+  short_description: "The name of an entity is so imprecise that it doesn’t convey much useful information."

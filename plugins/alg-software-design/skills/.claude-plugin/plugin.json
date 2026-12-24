@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "alg-software-design",
+  "version": "0.1.0",
+  "displayName": "Software Design",
+  "description": "Philosophy of Software Design",
+  "author": {
+    "name": "Alwin Garside",
+    "email": "alwin@garsi.de",
+    "url": "https://alwin.garsi.de"
+  },
+  "homepage": "https://github.com/AlwinGarside/agent-plugins/tree/main/plugins/alg-software-design",
+  "repository": "https://github.com/AlwinGarside/agent-plugins",
+  "license": "MIT",
+  "keywords": ["software design"]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design Principle: Choosing Names"
+  short_description: "Choose great names, which are precise, unambiguous, and intuitive."

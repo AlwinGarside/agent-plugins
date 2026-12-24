@@ -1,0 +1,3 @@
+interface:
+  display_name: "Red Flag: Hard to Pick Name"
+  short_description: "It is difficult to come up with a precise and intuitive name for an entity."
