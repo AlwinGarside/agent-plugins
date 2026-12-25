@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design Principle: Strategic Programming"
+  short_description: "Working code isn’t enough. Invest time to produce clean designs and fix problems."
