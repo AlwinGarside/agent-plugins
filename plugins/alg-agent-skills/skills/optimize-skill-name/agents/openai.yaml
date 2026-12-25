@@ -1,0 +1,3 @@
+interface:
+  display_name: Optimize skill name
+  short_description: Improve a skill’s name so it triggers reliably on relevant prompts.
