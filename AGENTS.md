@@ -13,7 +13,9 @@ This repository publishes agent plugins as defined in the Agent Plugins spec.
     ├─╴docs/
     │  └─╴agents/                      ← agent documentation
     └─╴plugins/                        ← contains agent plugins  
-       └─╴alg-github/                  ← GitHub utils plugin
+       ├─╴alg-agent-skills/            ← Agent Skills plugin
+       ├─╴alg-github/                  ← GitHub plugin
+       └─╴alg-software-design/         ← Software Design Philosophy plugin
 
 ## Coding Style & Naming Conventions
 
