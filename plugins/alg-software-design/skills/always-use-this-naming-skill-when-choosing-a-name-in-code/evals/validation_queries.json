@@ -1,0 +1,10 @@
+[
+  { "query": "Make the price immutable in this Kotlin declaration. Keep the rest as is.\ndata class Item(val sku: String, var priceCents: Long)", "should_trigger": false },
+  { "query": "What would [' A ', 'a', 'B'].map(&:strip).map(&:downcase).uniq return in Ruby? Just the array.", "should_trigger": false },
+  { "query": "Simplify this TypeScript guard in place using optional chaining.\nif (user && user.profile && user.profile.isPublic) showProfile();", "should_trigger": false },
+  { "query": "i keep getting the units wrong in my cart. give me a Kotlin data class for a line item with the product SKU, quantity and unit price in cents. Include a computed total in cents.", "should_trigger": true },
+  { "query": "Write a one-line Python docstring for Cache.clear(). It discards the cached value and leaves the original callable intact.", "should_trigger": false },
+  { "query": "I need a Ruby method for our import script. Given an array of email addresses, strip whitespace, lowercase them, drop blank entries and return the unique addresses in input order.", "should_trigger": true },
+  { "query": "This guard is a pain to read. Pull the permission check into a local boolean and show the updated JavaScript.\nif (!(user.isAdmin || (user.id === post.authorId && !post.published))) return;", "should_trigger": true },
+  { "query": "In this JS snippet we're summing the same array twice. Compute the sum once and reuse it in both places. Show the revised snippet.\nconst tax = items.reduce((s, i) => s + i.cents, 0) * rate;\nreturn items.reduce((s, i) => s + i.cents, 0) + tax;", "should_trigger": true }
+]

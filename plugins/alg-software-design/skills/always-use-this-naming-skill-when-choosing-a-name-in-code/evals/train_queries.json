@@ -1,0 +1,14 @@
+[
+  { "query": "Does Go's io.Copy close either of the files once it's done? I only need to know who owns cleanup.", "should_trigger": false },
+  { "query": "Can you turn this tuple into a frozen Python dataclass and show how to construct it? ('report.csv', 1024, 4096) means the file path, how many bytes have been sent and how many bytes there are in total.", "should_trigger": true },
+  { "query": "Write a small Python class that wraps a zero-argument callable. It should compute the value on first use and keep returning it until I explicitly clear it. None is a valid result.", "should_trigger": true },
+  { "query": "In Swift I have two booleans for whether a door is open and whether it's locked. Open and locked can't happen together. Replace them with a single enum. Show the declaration.", "should_trigger": true },
+  { "query": "In Math.min(30000, 250 * 2 ** attempt), change the maximum delay to 45 seconds. Give me the updated expression in milliseconds.", "should_trigger": false },
+  { "query": "Change this property from required to optional in TypeScript. Show only the updated declaration.\ninterface QueueOptions { maxRetries: number }", "should_trigger": false },
+  { "query": "In Swift, what does CaseIterable give me on enum Door { case open, closed, locked }? Explain in one sentence.", "should_trigger": false },
+  { "query": "We're adding a retry limit to this TypeScript interface. Some callers should be able to leave it out and zero means no retries. Show the updated declaration.\ninterface QueueOptions { concurrency: number }", "should_trigger": true },
+  { "query": "Why does this Python dataclass throw FrozenInstanceError when I assign to job.bytes_sent? It's declared with @dataclass(frozen=True). Just explain why.", "should_trigger": false },
+  { "query": "Our webhook worker and our mailer both do Math.min(30000, 250 * 2 ** attempt). Pull that into a reusable TypeScript function and show a call from the worker.", "should_trigger": true },
+  { "query": "Show a Go function signature for copying part of one file into another. It takes two *os.File values, a separate byte offset for each and a byte count. Return the number of bytes copied and an error.", "should_trigger": true },
+  { "query": "The initial value is missing here and empty carts crash. Fix just the reduce call so an empty array returns 0.\nitems.reduce((sum, item) => sum + item.cents)", "should_trigger": false  }
+]

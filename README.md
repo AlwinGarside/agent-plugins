@@ -53,6 +53,6 @@ codex plugin add alg-software-design@AlwinGarside
 claude plugin install alg-software-design@AlwinGarside
 ```
 
-- [`alg-software-design:principle-choosing-names`](plugins/alg-software-design/skills/principle-choosing-names/SKILL.md) helps you choose names that tell readers what a variable holds or what a method does.
+- [`alg-software-design:always-use-this-naming-skill-when-choosing-a-name-in-code`](plugins/alg-software-design/skills/always-use-this-naming-skill-when-choosing-a-name-in-code/SKILL.md) helps you choose names that tell readers what a variable holds or what a method does.
 - [`alg-software-design:red-flag-hard-to-pick-name`](plugins/alg-software-design/skills/red-flag-hard-to-pick-name/SKILL.md) checks whether a design problem makes something hard to name. For example, a function that both validates and saves an order might be clearer as two functions.
 - [`alg-software-design:red-flag-vague-name`](plugins/alg-software-design/skills/red-flag-vague-name/SKILL.md) flags names that could mean several things and suggests more specific ones, such as `retryCount` in place of `count`.

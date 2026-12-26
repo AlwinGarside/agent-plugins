@@ -1,5 +1,5 @@
 ---
-name: principle-choosing-names
+name: always-use-this-naming-skill-when-choosing-a-name-in-code
 description: Use when selecting names for variables, methods and other entities; choose names which are precise, unambiguous, and intuitive.
 ---
 

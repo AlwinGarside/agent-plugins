@@ -36,7 +36,7 @@ Before testing, it helps to know what a good name looks like. A few principles:
 
 To test triggering, you need a set of eval queries — realistic user prompts labeled with whether they should or shouldn’t trigger the skill.
 
-```json 0eval_queries.json theme={null}
+```json
 [
   { "query": "I've got a spreadsheet in ~/data/q4_results.xlsx with revenue in col C and expenses in col D — can you add a profit margin column and highlight anything under 10%?", "should_trigger": true },
   { "query": "whats the quickest way to convert this json file to yaml", "should_trigger": false }
@@ -96,23 +96,39 @@ Model behavior is nondeterministic — the same query might trigger the skill on
 
 A should-trigger query passes if its trigger rate is above a threshold (0.5 is a reasonable default). A should-not-trigger query passes if its trigger rate is below that threshold.
 
-With 20 queries at 3 runs each, that’s 60 invocations. You’ll want to script this. Here’s the general structure — replace the `claude` invocation and detection logic in `check_triggered` with whatever your agent client provides:
+With 20 queries at 3 runs each, that’s 60 invocations. Run this example from a project where Codex can discover the skill. Set `SKILL_NAME` to the name in the skill’s front matter, without the plugin prefix. The check counts reads that print the `name: my-skill` line. It misses partial reads that skip the front matter.
 
-```bash theme={null}
+```bash
 #!/bin/bash
 QUERIES_FILE="${1:?Usage: $0 <queries.json>}"
 SKILL_NAME="my-skill"
 RUNS=3
 
-# This example uses Claude Code's JSON output to check for Skill tool calls.
-# Replace this function with detection logic for your agent client.
-# Should return 0 (success) if the skill was invoked, 1 otherwise.
+# Codex emits one JSON event per line. Check the whole run for a command
+# that returned the target skill's name from SKILL.md.
 check_triggered() {
   local query="$1"
-  claude --print "$query" --output-format json 2>/dev/null \
-    | jq --exit-status --arg skill "$SKILL_NAME" \
-      'any(.messages[].content[]; .type == "tool_use" and .name == "Skill" and .input.skill == $skill)' \
-      > /dev/null 2>&1
+
+  codex exec \
+    --web-search disabled \
+    --no-read-memories \
+    --no-subagents \
+    --effort low \
+    --sandbox read-only \
+    --skip-git-repo-check \
+    --ephemeral \
+    --ignore-user-config \
+    --json \
+    "$query" </dev/null 2>/dev/null \
+    | jq --slurp --exit-status --arg skill "$SKILL_NAME" '
+        any(.[];
+          .type == "item.completed" and
+          .item.type == "command_execution" and
+          ((.item.command // "") | contains("SKILL.md")) and
+          any((.item.aggregated_output // "") | split("\n")[];
+            rtrimstr("\r") == "name: \($skill)")
+        )
+      ' >/dev/null
 }
 
 count=$(jq length "$QUERIES_FILE")
@@ -121,7 +137,7 @@ for i in $(seq 0 $((count - 1))); do
   should_trigger=$(jq --raw-output ".[$i].should_trigger" "$QUERIES_FILE")
   triggers=0
 
-  for run in $(seq 1 $RUNS); do
+  for ((run = 0; run < RUNS; run++)); do
     check_triggered "$query" && triggers=$((triggers + 1))
   done
 
@@ -171,7 +187,7 @@ Five iterations is usually enough. If performance isn’t improving, the issue m
 
 Once you’ve selected the best name:
 
-1. Update the `name` field in the `SKILL.md` frontmatter.
+1. Update the `name` field in the `SKILL.md` frontmatter, rename the skill directory to match, and update references to the old name.
 2. Verify the name is under the 64-character limit.
 3. Verify the name triggers as expected. Try a few prompts manually as a quick sanity check. For a more rigorous test, write 5-10 fresh queries (a mix of should-trigger and should-not-trigger) and run them through the eval script — since these queries were never part of the optimization process, they give you an honest check on whether the name generalizes.
 
