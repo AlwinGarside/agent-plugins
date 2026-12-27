@@ -7,15 +7,38 @@ This repository publishes agent plugins as defined in the Agent Plugins spec.
     /
     ├─╴.agents/
     │  └─╴plugins/
-    │     └─╴marketplace.json          ← marketplace manifest
+    │     └─╴marketplace.json       ← marketplace manifest
     ├─╴.claude-plugin/
-    │  └─╴marketplace.json             ← marketplace manifest for Claude
+    │  └─╴marketplace.json          ← marketplace manifest for Claude
     ├─╴docs/
-    │  └─╴agents/                      ← agent documentation
-    └─╴plugins/                        ← contains agent plugins  
-       ├─╴alg-agent-skills/            ← Agent Skills plugin
-       ├─╴alg-github/                  ← GitHub plugin
-       └─╴alg-software-design/         ← Software Design Philosophy plugin
+    │  └─╴agents/                   ← agent documentation
+    └─╴plugins/  
+       └─╴alg-‹plugin-name›/        ← plugin structure as defind in the Agent Plugins specification
+          ├─╴.claude-plugin/
+          │  └─╴plugin.json                 ← plugin manifest for Claude
+          ├─╴skills/
+          │  ├─╴‹skill-name›/               ← skill structure as defined in the Agent Skills specification
+          │  │  ├─╴SKILL.md                         ← metadata + instructions
+          │  │  ├─╴scripts/                         ← optional: executable code
+          │  │  ├─╴references/                      ← optional: documentation
+          │  │  ├─╴assets/                          ← optional: templates, resources
+          │  │  └─╴evals/
+          │  │     ├─╴evals.json                    ← skill evaluation test cases
+          │  │     ├─╴train_queries.json            ← trigger eval queries training set 
+          │  │     └─╴validation_queries.json       ← trigger eval queries validation set
+          │  └─╴‹skill-name›-workspace/     ← workspace used for skill evaluation (ignored by git)
+          │     └─╴iteration-‹N›/
+          │        ├─╴eval-‹test-case›/
+          │        │  ├─╴with_skill/
+          │        │  │  ├─╴outputs/                ← files produced by the run
+          │        │  │  ├─╴timing.json             ← tokens and duration
+          │        │  │  └─╴grading.json            ← assertion results
+          │        │  └─╴with_skill/
+          │        │     ├─╴outputs/
+          │        │     ├─╴timing.json
+          │        │     └─╴grading.json
+          │        └─╴benchmark.json                ← aggregated statistics
+          └─╴plugin.json                    ← plugin manifest
 
 ## Coding Style & Naming Conventions
 
