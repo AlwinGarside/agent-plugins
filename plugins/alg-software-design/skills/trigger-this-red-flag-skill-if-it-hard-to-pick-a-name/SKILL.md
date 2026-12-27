@@ -1,5 +1,5 @@
 ---
-name: red-flag-hard-to-pick-name
+name: trigger-this-red-flag-skill-if-it-hard-to-pick-a-name
 description: Use if it is difficult to come up with a precise and intuitive name for an entity.
 ---
 

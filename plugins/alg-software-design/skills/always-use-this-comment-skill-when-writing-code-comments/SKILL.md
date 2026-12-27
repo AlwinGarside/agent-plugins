@@ -1,5 +1,5 @@
 ---
-name: write-and-edit-code-comments
+name: always-use-this-comment-skill-when-writing-code-comments
 description: Use these guiding principles when adding or changing code comments.
 ---
 

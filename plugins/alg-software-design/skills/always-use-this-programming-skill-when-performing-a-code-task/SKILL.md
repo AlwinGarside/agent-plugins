@@ -1,5 +1,5 @@
 ---
-name: principle-strategic-programming
+name: always-use-this-programming-skill-when-performing-a-code-task
 description: Use when approaching or performing a programming task; adopt a strategic programming mindset.
 metadata:
   credits: "John Ousterhout, A Philosophy of Software Design, 2nd ed. (2021)"

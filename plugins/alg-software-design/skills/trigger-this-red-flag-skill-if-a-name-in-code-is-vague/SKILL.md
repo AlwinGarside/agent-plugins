@@ -1,5 +1,5 @@
 ---
-name: red-flag-vague-name
+name: trigger-this-red-flag-skill-if-a-name-in-code-is-vague
 description: Use if the name of a variable, function or method is so imprecise that it doesn’t convey much useful information.
 ---
 

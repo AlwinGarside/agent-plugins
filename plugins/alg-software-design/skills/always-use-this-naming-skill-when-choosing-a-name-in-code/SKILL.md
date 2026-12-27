@@ -1,6 +1,8 @@
 ---
 name: always-use-this-naming-skill-when-choosing-a-name-in-code
 description: Use when selecting names for variables, methods and other entities; choose names which are precise, unambiguous, and intuitive.
+metadata:
+  credits: "John Ousterhout, A Philosophy of Software Design, 2nd ed. (2021)"
 ---
 
 # Choosing Names
