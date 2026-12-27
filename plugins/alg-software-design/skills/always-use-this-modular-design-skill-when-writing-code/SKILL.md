@@ -1,6 +1,6 @@
 ---
-name: always-use-this-modular-design-skill-when-designing-systems
-description: Use when designing systems; limit the complexity developers need to deal with at any given time.
+name: always-use-this-modular-design-skill-when-writing-code
+description: Use when writing code; limit the complexity developers need to deal with at any given time.
 ---
 
 # Modules Should Be Deep
