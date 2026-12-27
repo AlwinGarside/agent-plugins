@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design Principle: Modules Should Be Deep"
+  short_description: "Design systems so that developers only need to face a small fraction of the overall complexity at any given time."
